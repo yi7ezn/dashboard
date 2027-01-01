@@ -2,7 +2,7 @@
 <style>html,body{height:100%}body{margin:0;background:#14161c;color:#fff;font-family:sans-serif;overflow:hidden}
 #wrap{padding:8px 12px;width:74%;box-sizing:border-box}
 #clock{font-size:44px;font-weight:bold;line-height:1;letter-spacing:2px}
-#date{font-size:13px;color:#aab;margin:2px 0 6px}
+#date{font-size:15px;color:#aab}
 #weather{font-size:13px;color:#dbe9ff;background:#1e2433;border-radius:10px;padding:6px 10px;line-height:1.6}
 #weather b{font-size:19px;color:#fff}
 .wday{display:inline-block;width:18%;text-align:center;background:#262f45;border-radius:8px;padding:4px 0;margin-right:1%;vertical-align:top}.wday .wd{display:block;color:#9fb6dd;font-size:11px}.wday .wt{display:block;font-size:13px;color:#fff}.wday .wr{display:block;font-size:11px;color:#8fd0ff}
@@ -12,13 +12,13 @@
 #girl{position:absolute;right:4px;bottom:0;height:58%;-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
 @-webkit-keyframes floaty{0%,100%{-webkit-transform:translate(0,0) rotate(-2deg) scale(1)}12%{-webkit-transform:translate(-20px,-16px) rotate(3deg) scale(1.03)}24%{-webkit-transform:translate(-30px,-4px) rotate(-4deg) scale(1)}36%{-webkit-transform:translate(-14px,-28px) rotate(2deg) scale(1.05)}48%{-webkit-transform:translate(-36px,-12px) rotate(6deg) scale(1)}60%{-webkit-transform:translate(-18px,0) rotate(-6deg) scale(.98)}72%{-webkit-transform:translate(-28px,-22px) rotate(0deg) scale(1.06)}84%{-webkit-transform:translate(-10px,-10px) rotate(4deg) scale(1)}}
 @keyframes floaty{0%,100%{transform:translate(0,0) rotate(-2deg) scale(1)}12%{transform:translate(-20px,-16px) rotate(3deg) scale(1.03)}24%{transform:translate(-30px,-4px) rotate(-4deg) scale(1)}36%{transform:translate(-14px,-28px) rotate(2deg) scale(1.05)}48%{transform:translate(-36px,-12px) rotate(6deg) scale(1)}60%{transform:translate(-18px,0) rotate(-6deg) scale(.98)}72%{transform:translate(-28px,-22px) rotate(0deg) scale(1.06)}84%{transform:translate(-10px,-10px) rotate(4deg) scale(1)}}
-.small{font-size:12px;color:#99a;margin-top:6px}</style></head><body>
-<video id="girl" src="draconia.mp4" autoplay loop muted playsinline></video>
+.small{font-size:12px;color:#99a;margin-top:6px}</style></head><body><span onclick="location.reload()" style="position:absolute;right:12px;top:10px;background:#2a3247;border-radius:8px;padding:5px 14px;color:#fff;font-size:14px;z-index:5">↻ 重新整理</span>
+<img id="girl" src="draconia-attempt.gif">
 <div id="wrap">
-<div id="clock">--:--</div><div id="date"></div>
+<div><span id="clock">--:--</span> <span id="date"></span></div>
 <div id="weather">台北天氣載入中…</div>
-<div id="nba"><b>NBA 摘要</b><br>今日正式 5 項：3 勝 2 負 · +0.77 倍注<br>待確認 2 場：賽前檢查後未補充<br>昨日：1/2 · -0.14 倍注</div>
-<div class="small"><span onclick="location.reload()" style="background:#2a3247;border-radius:8px;padding:4px 12px;color:#fff">↻ 重新整理</span>　aespa 東京巨蛋演唱會 2027-03-06 · 倒數 <span id="cd"></span> 天</div>
+<div id="nba"><b>NBA 檢討</b>　正式 5 項：3 勝 2 負 · +0.77 倍注<br>✓ 馬刺@黃蜂 大205.5（208）　✓ 公鹿@老鷹 老鷹-10.5<br>✗ 公鹿@老鷹 小229.5（239）　✗ 金塊@灰狼 灰狼+1.5<br>✓ 尼克@太陽 大213.5（223）</div>
+<div class="small">aespa 東京巨蛋演唱會 2027-03-06 · 倒數 <span id="cd"></span> 天</div>
 </div>
 <script>
 function pad(n){return (n<10?'0':'')+n}
@@ -26,7 +26,9 @@ function tick(){var d=new Date();document.getElementById('clock').innerHTML=pad(
 var w=['日','一','二','三','四','五','六'][d.getDay()];
 document.getElementById('date').innerHTML=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日　星期'+w;
 var target=new Date(2027,2,6);document.getElementById('cd').innerHTML=Math.ceil((target-d)/86400000);}
-tick();setInterval(tick,10000);setTimeout(function(){location.reload();},1800000);
+tick();setInterval(tick,10000);
+var acts=['draconia-attempt.gif','draconia-making_something.gif','draconia-milestone_level_up.gif','draconia-waking.gif','draconia-working.gif'];
+setInterval(function(){var g=document.getElementById('girl');g.src=acts[Math.floor(Math.random()*acts.length)]+'?t='+new Date().getTime();},9000);setTimeout(function(){location.reload();},1800000);
 function icon(code,rain){if(rain>=60)return '🌧️';if(rain>=30)return '🌦️';if(code===0)return '☀️';if(code<=2)return '🌤️';if(code===3)return '☁️';if(code>=51)return '🌧️';return '⛅';}
 var x=new XMLHttpRequest();
 x.open('GET','https://api.open-meteo.com/v1/forecast?latitude=25.03&longitude=121.56&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=5',true);
