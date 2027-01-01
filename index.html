@@ -1,24 +1,24 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>資訊看板</title>
 <style>html,body{height:100%}body{margin:0;background:#14161c;color:#fff;font-family:sans-serif;overflow:hidden}
 #wrap{padding:8px 12px;width:74%;box-sizing:border-box}
-#clock{font-size:44px;font-weight:bold;line-height:1;letter-spacing:2px}
+#clock{font-size:38px;font-weight:bold;line-height:1;letter-spacing:2px}
 #date{font-size:15px;color:#aab}
 #weather{font-size:13px;color:#dbe9ff;background:#1e2433;border-radius:10px;padding:6px 10px;line-height:1.6}
 #weather b{font-size:19px;color:#fff}
 .wday{display:inline-block;width:18%;text-align:center;background:#262f45;border-radius:8px;padding:4px 0;margin-right:1%;vertical-align:top}.wday .wd{display:block;color:#9fb6dd;font-size:11px}.wday .wt{display:block;font-size:13px;color:#fff}.wday .wr{display:block;font-size:11px;color:#8fd0ff}
 .wicon{font-size:16px}
-#nba{font-size:14px;line-height:1.4;margin-top:8px;background:#222836;border-radius:12px;padding:8px 12px}
-#nba b{font-size:16px}
-#girl{position:absolute;right:4px;bottom:0;height:58%;-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
+#nba{font-size:12.5px;line-height:1.35;margin-top:8px;background:#222836;border-radius:12px;padding:8px 12px}
+#nba b{font-size:14px}
+#girl{position:absolute;right:4px;bottom:0;height:52%;-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
 @-webkit-keyframes floaty{0%,100%{-webkit-transform:translate(0,0) rotate(-2deg) scale(1)}12%{-webkit-transform:translate(-20px,-16px) rotate(3deg) scale(1.03)}24%{-webkit-transform:translate(-30px,-4px) rotate(-4deg) scale(1)}36%{-webkit-transform:translate(-14px,-28px) rotate(2deg) scale(1.05)}48%{-webkit-transform:translate(-36px,-12px) rotate(6deg) scale(1)}60%{-webkit-transform:translate(-18px,0) rotate(-6deg) scale(.98)}72%{-webkit-transform:translate(-28px,-22px) rotate(0deg) scale(1.06)}84%{-webkit-transform:translate(-10px,-10px) rotate(4deg) scale(1)}}
 @keyframes floaty{0%,100%{transform:translate(0,0) rotate(-2deg) scale(1)}12%{transform:translate(-20px,-16px) rotate(3deg) scale(1.03)}24%{transform:translate(-30px,-4px) rotate(-4deg) scale(1)}36%{transform:translate(-14px,-28px) rotate(2deg) scale(1.05)}48%{transform:translate(-36px,-12px) rotate(6deg) scale(1)}60%{transform:translate(-18px,0) rotate(-6deg) scale(.98)}72%{transform:translate(-28px,-22px) rotate(0deg) scale(1.06)}84%{transform:translate(-10px,-10px) rotate(4deg) scale(1)}}
-.small{font-size:12px;color:#99a;margin-top:6px}</style></head><body><span onclick="location.reload()" style="position:absolute;right:12px;top:10px;background:#2a3247;border-radius:8px;padding:5px 14px;color:#fff;font-size:14px;z-index:5">↻ 重新整理</span>
+.small{font-size:12px;color:#99a;margin-top:6px}</style></head><body><span onclick="location.reload()" style="position:absolute;right:12px;top:10px;background:#2a3247;border-radius:8px;padding:5px 14px;color:#fff;font-size:14px;z-index:5">↻ 重新整理</span><div style="position:absolute;right:12px;top:44px;font-size:12px;color:#c9a7eb;text-align:right;z-index:5">aespa 東京巨蛋 2027-03-06<br>倒數 <span id="cd"></span> 天</div>
 <img id="girl" src="draconia-attempt.gif">
 <div id="wrap">
 <div><span id="clock">--:--</span> <span id="date"></span></div>
 <div id="weather">台北天氣載入中…</div>
-<div id="nba"><b>NBA 檢討</b>　正式 5 項：3 勝 2 負 · +0.77 倍注<br>✓ 馬刺@黃蜂 大205.5（208）　✓ 公鹿@老鷹 老鷹-10.5<br>✗ 公鹿@老鷹 小229.5（239）　✗ 金塊@灰狼 灰狼+1.5<br>✓ 尼克@太陽 大213.5（223）</div>
-<div class="small">aespa 東京巨蛋演唱會 2027-03-06 · 倒數 <span id="cd"></span> 天</div>
+<div id="nba"><b>NBA 檢討</b>　正式 5 項：3 勝 2 負 · +0.77 倍注<br>✓ 馬刺 115-93 黃蜂 大205.5（總分208）<br>✓ 公鹿 111-128 老鷹 老鷹-10.5<br>✗ 公鹿 111-128 老鷹 小229.5（總分239）<br>✗ 金塊 123-114 灰狼 灰狼+1.5<br>✓ 尼克 102-121 太陽 大213.5（總分223）</div>
+
 </div>
 <script>
 function pad(n){return (n<10?'0':'')+n}
