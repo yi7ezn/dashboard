@@ -2,7 +2,7 @@
 <style>html,body{height:100%}body{margin:0;color:#fff;font-family:sans-serif;overflow:hidden;background:linear-gradient(135deg,#14102e 0%,#2b2a5e 45%,#5e4a8a 100%)}
 #wrap{padding:10px 18px;box-sizing:border-box}
 #top{overflow:hidden}
-#clock{font-size:50px;font-weight:200;line-height:1;letter-spacing:3px;float:left}
+#clock{font-size:44px;font-weight:200;line-height:1;letter-spacing:3px;float:left}
 #dateline{float:left;margin:6px 0 0 16px;font-size:14px;color:#d7e3f8;line-height:1.5}
 #refresh{position:absolute;right:16px;top:14px;background:rgba(255,255,255,.18);border-radius:20px;padding:5px 16px;font-size:13px}
 .card{background:rgba(255,255,255,.13);border-radius:16px;padding:8px 14px;margin-top:9px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
@@ -12,8 +12,8 @@
 .wday .wd{display:block;color:#bcd2f5;font-size:11px}.wday .wicon{display:block;font-size:17px;margin:1px 0}
 .wday .wt{display:block;font-size:14px}.wday .wr{display:block;font-size:11px;color:#9fd8ff}
 #cols{overflow:hidden}
-#nba{float:left;width:62%;box-sizing:border-box;font-size:13px;line-height:1.5}
-#girl{float:right;width:35%;box-sizing:border-box;font-size:13.5px;line-height:1.6;color:#f3e8ff}
+#nba{float:left;width:52%;box-sizing:border-box;font-size:13px;line-height:1.5}
+#girl{float:right;width:45%;box-sizing:border-box;font-size:12.5px;line-height:1.65;white-space:nowrap;overflow:hidden;color:#f3e8ff}
 #girl .cd{font-size:26px;font-weight:200;color:#fff}
 .win{color:#8ff0b3}.lose{color:#ff9d9d}</style></head><body>
 <span id="refresh" onclick="location.reload()">↻ 重新整理</span>
@@ -22,7 +22,7 @@
 <div class="card" id="weather">台北天氣載入中…</div>
 <div id="cols">
 <div class="card" id="nba"><h3>NBA 檢討</h3>正式 5 項：3 勝 2 負 · +0.77 倍注<br><span class="win">✓</span> 馬刺 115-93 黃蜂　大205.5（總分208）<br><span class="win">✓</span> 公鹿 111-128 老鷹　老鷹-10.5<br><span class="lose">✗</span> 公鹿 111-128 老鷹　小229.5（總分239）<br><span class="lose">✗</span> 金塊 123-114 灰狼　灰狼+1.5<br><span class="win">✓</span> 尼克 102-121 太陽　大213.5（總分223）</div>
-<div class="card" id="girl"><h3>女團活動</h3>aespa 東京巨蛋演唱會<br>2027-03-06<br><span class="cd" id="cd"></span> 天後</div>
+<div class="card" id="girl"><h3>女團活動</h3>01/10 IVE・RESCENE 金唱片 河內<br>01/14 aespa 巡演 曼徹斯特<br>01/16 RESCENE D Awards 仁川<br>01/16 aespa 巡演 倫敦<br>01/29 IVE 首爾 KSPO Dome<br>03/06 aespa 東京巨蛋 · <span id="cd"></span> 天後</div>
 </div>
 </div>
 <script>
@@ -37,7 +37,7 @@ function icon(code,rain){if(rain>=60)return '🌧️';if(rain>=30)return '🌦�
 var x=new XMLHttpRequest();
 x.open('GET','https://api.open-meteo.com/v1/forecast?latitude=25.03&longitude=121.56&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=5',true);
 x.onreadystatechange=function(){if(x.readyState===4){try{var j=JSON.parse(x.responseText);
-var s='<h3>台北天氣</h3><b>'+icon(j.current.weather_code,j.daily.precipitation_probability_max[0])+' '+Math.round(j.current.temperature_2m)+'°C</b><br>';
+var s='<h3 style="display:inline">台北天氣　</h3><b>'+icon(j.current.weather_code,j.daily.precipitation_probability_max[0])+' '+Math.round(j.current.temperature_2m)+'°C</b><br>';
 var names=['今天','明天','後天'];var wk=['週日','週一','週二','週三','週四','週五','週六'];
 for(var i=0;i<j.daily.time.length;i++){var dt=new Date(j.daily.time[i].replace(/-/g,'/'));var label=(names[i]||j.daily.time[i].slice(5).replace('-','/'))+' '+wk[dt.getDay()];
 s+='<span class="wday"><span class="wd">'+label+'</span><span class="wicon">'+icon(j.daily.weather_code[i],j.daily.precipitation_probability_max[i])+'</span><span class="wt">'+Math.round(j.daily.temperature_2m_min[i])+'–'+Math.round(j.daily.temperature_2m_max[i])+'°</span><span class="wr">雨 '+j.daily.precipitation_probability_max[i]+'%</span></span>';}
