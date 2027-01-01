@@ -1,23 +1,23 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>資訊看板</title>
-<style>html,body{height:100%}body{margin:0;color:#fff;font-family:sans-serif;overflow:hidden;background:linear-gradient(135deg,#1a233a 0%,#2b3a5e 45%,#4a5f8a 100%)}
-#wrap{padding:14px 20px;box-sizing:border-box}
+<style>html,body{height:100%}body{margin:0;color:#fff;font-family:sans-serif;overflow:hidden;background:linear-gradient(135deg,#14102e 0%,#2b2a5e 45%,#5e4a8a 100%)}
+#wrap{padding:10px 18px;box-sizing:border-box}
 #top{overflow:hidden}
-#clock{font-size:64px;font-weight:200;line-height:1;letter-spacing:3px;float:left}
-#dateline{float:left;margin:10px 0 0 18px;font-size:16px;color:#d7e3f8;line-height:1.5}
+#clock{font-size:50px;font-weight:200;line-height:1;letter-spacing:3px;float:left}
+#dateline{float:left;margin:6px 0 0 16px;font-size:14px;color:#d7e3f8;line-height:1.5}
 #refresh{position:absolute;right:16px;top:14px;background:rgba(255,255,255,.18);border-radius:20px;padding:5px 16px;font-size:13px}
-.card{background:rgba(255,255,255,.13);border-radius:16px;padding:10px 14px;margin-top:12px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.card{background:rgba(255,255,255,.13);border-radius:16px;padding:8px 14px;margin-top:9px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .card h3{margin:0 0 6px;font-size:13px;color:#bcd2f5;font-weight:normal;letter-spacing:2px}
-#weather b{font-size:24px;font-weight:300}
+#weather b{font-size:20px;font-weight:300}
 .wday{display:inline-block;width:18.5%;text-align:center;background:rgba(255,255,255,.12);border-radius:12px;padding:6px 0;margin-right:1%;vertical-align:top}
-.wday .wd{display:block;color:#bcd2f5;font-size:11px}.wday .wicon{display:block;font-size:20px;margin:2px 0}
+.wday .wd{display:block;color:#bcd2f5;font-size:11px}.wday .wicon{display:block;font-size:17px;margin:1px 0}
 .wday .wt{display:block;font-size:14px}.wday .wr{display:block;font-size:11px;color:#9fd8ff}
 #cols{overflow:hidden}
-#nba{float:left;width:62%;box-sizing:border-box;font-size:13.5px;line-height:1.55}
+#nba{float:left;width:62%;box-sizing:border-box;font-size:13px;line-height:1.5}
 #girl{float:right;width:35%;box-sizing:border-box;font-size:13.5px;line-height:1.6;color:#f3e8ff}
-#girl .cd{font-size:30px;font-weight:200;color:#fff}
+#girl .cd{font-size:26px;font-weight:200;color:#fff}
 .win{color:#8ff0b3}.lose{color:#ff9d9d}</style></head><body>
 <span id="refresh" onclick="location.reload()">↻ 重新整理</span>
-<div id="wrap">
+<div style="position:absolute;right:8px;bottom:-18px;font-size:150px;color:rgba(255,255,255,.07);font-style:italic;z-index:0">æ</div><div style="position:absolute;left:30%;top:6px;font-size:20px;color:rgba(255,255,255,.35);z-index:0">✦　✧　　✦</div><div id="wrap" style="position:relative;z-index:1">
 <div id="top"><div id="clock">--:--</div><div id="dateline"><span id="date"></span><br><span id="lunar"></span></div></div>
 <div class="card" id="weather">台北天氣載入中…</div>
 <div id="cols">
