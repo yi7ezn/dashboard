@@ -1,14 +1,14 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>資訊看板</title>
 <style>html,body{height:100%}body{margin:0;background:#14161c;color:#fff;font-family:sans-serif;overflow:hidden}
 #wrap{padding:8px 12px;width:74%;box-sizing:border-box}
-#clock{font-size:52px;font-weight:bold;line-height:1;letter-spacing:2px}
-#date{font-size:15px;color:#aab;margin:2px 0 6px}
+#clock{font-size:44px;font-weight:bold;line-height:1;letter-spacing:2px}
+#date{font-size:13px;color:#aab;margin:2px 0 6px}
 #weather{font-size:13px;color:#dbe9ff;background:#1e2433;border-radius:10px;padding:6px 10px;line-height:1.6}
 #weather b{font-size:19px;color:#fff}
-.wday{display:inline-block;margin-right:10px;white-space:nowrap}
+.wday{display:inline-block;width:18%;text-align:center;background:#262f45;border-radius:8px;padding:4px 0;margin-right:1%;vertical-align:top}.wday .wd{display:block;color:#9fb6dd;font-size:11px}.wday .wt{display:block;font-size:13px;color:#fff}.wday .wr{display:block;font-size:11px;color:#8fd0ff}
 .wicon{font-size:16px}
-#nba{font-size:16px;line-height:1.45;margin-top:8px;background:#222836;border-radius:12px;padding:8px 12px}
-#nba b{font-size:19px}
+#nba{font-size:14px;line-height:1.4;margin-top:8px;background:#222836;border-radius:12px;padding:8px 12px}
+#nba b{font-size:16px}
 #girl{position:absolute;right:4px;bottom:0;height:58%;-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
 @-webkit-keyframes floaty{0%,100%{-webkit-transform:translate(0,0) rotate(-2deg) scale(1)}12%{-webkit-transform:translate(-20px,-16px) rotate(3deg) scale(1.03)}24%{-webkit-transform:translate(-30px,-4px) rotate(-4deg) scale(1)}36%{-webkit-transform:translate(-14px,-28px) rotate(2deg) scale(1.05)}48%{-webkit-transform:translate(-36px,-12px) rotate(6deg) scale(1)}60%{-webkit-transform:translate(-18px,0) rotate(-6deg) scale(.98)}72%{-webkit-transform:translate(-28px,-22px) rotate(0deg) scale(1.06)}84%{-webkit-transform:translate(-10px,-10px) rotate(4deg) scale(1)}}
 @keyframes floaty{0%,100%{transform:translate(0,0) rotate(-2deg) scale(1)}12%{transform:translate(-20px,-16px) rotate(3deg) scale(1.03)}24%{transform:translate(-30px,-4px) rotate(-4deg) scale(1)}36%{transform:translate(-14px,-28px) rotate(2deg) scale(1.05)}48%{transform:translate(-36px,-12px) rotate(6deg) scale(1)}60%{transform:translate(-18px,0) rotate(-6deg) scale(.98)}72%{transform:translate(-28px,-22px) rotate(0deg) scale(1.06)}84%{transform:translate(-10px,-10px) rotate(4deg) scale(1)}}
@@ -32,9 +32,9 @@ var x=new XMLHttpRequest();
 x.open('GET','https://api.open-meteo.com/v1/forecast?latitude=25.03&longitude=121.56&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=5',true);
 x.onreadystatechange=function(){if(x.readyState===4){try{var j=JSON.parse(x.responseText);
 var s='<b>'+icon(j.current.weather_code,j.daily.precipitation_probability_max[0])+' 台北 '+Math.round(j.current.temperature_2m)+'°C</b><br>';
-var names=['今天','明天','後天'];
-for(var i=0;i<j.daily.time.length;i++){var label=names[i]||j.daily.time[i].slice(5).replace('-','/');
-s+='<span class="wday"><span class="wicon">'+icon(j.daily.weather_code[i],j.daily.precipitation_probability_max[i])+'</span> '+label+' '+Math.round(j.daily.temperature_2m_min[i])+'–'+Math.round(j.daily.temperature_2m_max[i])+'° 雨'+j.daily.precipitation_probability_max[i]+'%</span>';}
+var names=['今天','明天','後天'];var wk=['週日','週一','週二','週三','週四','週五','週六'];
+for(var i=0;i<j.daily.time.length;i++){var dt=new Date(j.daily.time[i].replace(/-/g,'/'));var label=(names[i]||j.daily.time[i].slice(5).replace('-','/'))+' '+wk[dt.getDay()];
+s+='<span class="wday"><span class="wd">'+label+'</span><span class="wicon">'+icon(j.daily.weather_code[i],j.daily.precipitation_probability_max[i])+'</span><span class="wt">'+Math.round(j.daily.temperature_2m_min[i])+'–'+Math.round(j.daily.temperature_2m_max[i])+'°</span><span class="wr">雨 '+j.daily.precipitation_probability_max[i]+'%</span></span>';}
 document.getElementById('weather').innerHTML=s;}catch(e){document.getElementById('weather').innerHTML='台北天氣暫時抓不到';}}};
 x.send();
 </script></body></html>
